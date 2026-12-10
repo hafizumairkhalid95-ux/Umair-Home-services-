@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Umair Home Services | عمیر ہوم سروسز</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --card: #141418;
+      --card-hover: #1b1b21;
+      --gold: #d4af37;
+      --gold-light: #f3d77f;
+      --gold-dark: #a6821c;
+      --text: #f6f6f8;
+      --muted: #b8b8c4;
+      --border: rgba(212, 175, 55, 0.34);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      padding: 14px;
+    }
+
+    .container {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: radial-gradient(circle at top, #1d1b14 0%, #101014 68%);
+      border: 1.5px solid var(--gold);
+      border-radius: 20px;
+      padding: 22px 16px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .location-pill {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .brand-en {
+      color: var(--gold);
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      direction: ltr;
+    }
+
+    .brand-ur {
+      color: var(--text);
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .slogan-banner {
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-dark));
+      color: #111;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    .slogan-en {
+      display: block;
+      font-size: 0.96rem;
+      direction: ltr;
+    }
+
+    .slogan-ur {
+      display: block;
+      font-size: 1.05rem;
+    }
+
+    .fee-badge {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px dashed var(--gold);
+      color: var(--gold-light);
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+
+    .area-box {
+      text-align: right;
+      margin-bottom: 14px;
+    }
+
+    .area-box label {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--gold-light);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .area-box input {
+      width: 100%;
+      background: #0d0d11;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .area-box input:focus {
+      border-color: var(--gold);
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .quick-actions {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .action-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.96rem;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #111;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1.5px solid var(--gold);
+      color: var(--gold-light);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 20px 0 12px;
+    }
+
+    .section-header h2 {
+      color: var(--gold-light);
+      font-size: 1.25rem;
+    }
+
+    .section-header span {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 390px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .service-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .service-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+
+    .service-en {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      direction: ltr;
+    }
+
+    .service-ur {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .book-btn {
+      width: 100%;
+      display: inline-block;
+      text-decoration: none;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .trust-banner {
+      margin-top: 18px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-dark));
+      color: #111;
+      border-radius: 14px;
+      padding: 12px 16px;
+      text-align: center;
+      font-weight: 800;
+    }
+
+    .trust-banner p:first-child {
+      font-size: 1.05rem;
+    }
+
+    .trust-banner p:last-child {
+      font-size: 0.95rem;
+    }
+
+    .footer-card {
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      font-size: 0.94rem;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .footer-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .footer-label {
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .footer-value {
+      color: var(--text);
+      font-weight: 700;
+      direction: ltr;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="location-pill">📍 Location: Mian Channu | میاں چنوں</div>
+      <div class="brand-en">Umair Home Services</div>
+      <div class="brand-ur">عمیر ہوم سروسز</div>
+
+      <div class="slogan-banner">
+        <span class="slogan-en">Ek Call - Ghar Ka Har Kaam Done!</span>
+        <span class="slogan-ur">ایک کال - گھر کا ہر کام ڈن</span>
+      </div>
+
+      <div class="fee-badge">وزٹ فیس: صرف 300 PKR</div>
+
+      <div class="area-box">
+        <label for="areaInput">اپنا محلہ یا علاقہ لکھیں (اختیاری — میاں چنوں)</label>
+        <input type="text" id="areaInput" placeholder="مثلاً: تلمبہ روڈ، غلہ منڈی، ہاؤسنگ کالونی..." />
+      </div>
+
+      <div class="quick-actions">
+        <a class="action-btn btn-primary" href="https://wa.me/923266352824?text=Assalam-o-Alaikum%2C%20mujhe%20Umair%20Home%20Services%20ki%20booking%20karni%20hai%20(Visit%20Fee%20300%20PKR)." data-wa-service="General Booking" target="_blank" rel="noopener">
+          📲 واٹس ایپ بکنگ (0326-6352824)
+        </a>
+        <a class="action-btn btn-secondary" href="https://wa.me/923447018279?text=Assalam-o-Alaikum%2C%20mujhe%20Umair%20Home%20Services%20ke%20liye%20complaint%20darj%20karwani%20hai." id="complaintMainBtn" target="_blank" rel="noopener">
+          ⚠️ شکایات واٹس ایپ (0344-7018279)
+        </a>
+      </div>
+    </header>
+
+    <div class="section-header">
+      <h2>ہماری 10 سروسز</h2>
+      <span>بکنگ کے لیے ڈبے پر کلک کریں</span>
+    </div>
+
+    <section class="services-grid">
+      <div class="service-box">
+        <div class="service-top">
+          <div class="service-icon">⚡</div>
+          <div class="service-en">Electrician</div>
+          <div class="service-ur">الیکٹریشن</div>
+        </div>
+        <a class="book-btn" href="https://wa.me/923266352824?text=Booking%3A%20Electrician%20(300%20PKR%20Visit%20Fee)" data-wa-service="Electrician (الیکٹریشن)" target="_blank" rel="noopener">واٹس ایپ بک کریں</a>
+      </div>
+
+      <div class="service-box">
+        <div class="service-top">
+          <div class="service-icon">🔧</div>
+          <div class="service-en">Plumber</div>
+          <div class="service-ur">پلمبر</div>
+        </div>
+        <a class="book-btn" href="https://wa.me/923266352824?text=Booking%3A%20Plumber%20(300%20PKR%20Visit%20Fee)" data-wa-service="Plumber (پلمبر)" target="_blank" rel="noopener">واٹس ایپ بک کریں</a>
+      </div>
+
+      <div class="service-box">
+        <div class="service-top">
+          <div class="service-icon">🏠</div>
+          <div class="service-en">Roof Ceiling</div>
+          <div class="service-ur">چھت کی سیلنگ</div>
+        </div>
+        <a class="book-btn" href="https://wa.me/923266352824?text=Booking%3A%20Roof%20Ceiling%20(300%20PKR%20Visit%20Fee)" data-wa-service="Roof Ceiling (چھت کی سیلنگ)" target="_blank" rel="noopener">واٹس ایپ بک کریں</a>
+      </div>
+
+      <div class="service-box">
+        <div class="service-top">
+          <div class="service-icon">🪟</div>
+          <div class="service-en">Aluminium Work</div>
+          <div class="service-ur">ایلومینیم ورک</div>
+        </div>
+        <a class="book-btn" href="https://wa.me/923266352824?text=Booking%3A%20Aluminium%20Work%20(300%20PKR%20Visit%20Fee)" data-wa-service="Aluminium Work (ایلومینیم ورک)" target="_blank" rel="noopener">واٹس ایپ بک کریں</a>
+      </div>
+
+      <div class="service-box">
+        <div class="service-top">
+          <div class="service-icon">🧹</div>
+          <div class="service-en">Home Cleaning</div>
+          <div class="service-ur">گھر کی صفائی</div>
+        </div>
+        <a class="book-btn" href="https://wa.me/923266352824?text=Booking%3A%20Home%20Cleaning%20(300%20PKR%20Visit%20Fee)" data-wa-service="Home Cleaning (گھر کی صفائی)" target="_blank" rel="noopener">واٹس ایپ بک کریں</a>
+      </div>
+
+      <div class="service-box">
+        <div class="service-top">
+          <div class="service-icon">🎨</div>
+          <div class="service-en">Painter</div>
+          <div class="service-ur">پینٹر</div>
+        </div>
+        <a class="book-btn" href="https://wa.me/923266352824?text=Booking%3A%20Painter%20(300%20PKR%20Visit%20Fee)" data-wa-service="Painter (پینٹر)" target="_blank" rel="noopener">واٹس ایپ بک کریں</a>
+      </div>
+
+      <div class="service-box">
+        <div class="service-top">
+          <div class="service-icon">🚰</div>
+          <div class="service-en">Water Supply</div>
+          <div class="service-ur">پانی کی سپلائی</div>
+        </div>
+        <a class="book-btn" href="https://wa.me/923266352824?text=Booking%3A%20Water%20Supply%20(300%20PKR%20Visit%20Fee)" data-wa-service="Water Supply (پانی کی سپلائی)" target="_blank" rel="noopener">واٹس ایپ بک کریں</a>
+      </div>
+
+      <div class="service-box">
+        <div class="service-top">
+          <div class="service-icon">🪚</div>
+          <div class="service-en">Carpenter</div>
+          <div class="service-ur">لکڑی کا کام</div>
+        </div>
+        <a class="book-btn" href="https://wa.me/923266352824?text=Booking%3A%20Carpenter%20(300%20PKR%20Visit%20Fee)" data-wa-service="Carpenter (لکڑی کا کام)" target="_blank" rel="noopener">واٹس ایپ بک کریں</a>
+      </div>
+
+      <div class="service-box">
+        <div class="service-top">
+          <div class="service-icon">🚚</div>
+          <div class="service-en">House Shifting</div>
+          <div class="service-ur">گھر کی شفٹنگ</div>
+        </div>
+        <a class="book-btn" href="https://wa.me/923266352824?text=Booking%3A%20House%20Shifting%20(300%20PKR%20Visit%20Fee)" data-wa-service="House Shifting (گھر کی شفٹنگ)" target="_blank" rel="noopener">واٹس ایپ بک کریں</a>
+      </div>
+
+      <div class="service-box">
+        <div class="service-top">
+          <div class="service-icon">🔥</div>
+          <div class="service-en">Welding</div>
+          <div class="service-ur">ویلڈنگ کا کام</div>
+        </div>
+        <a class="book-btn" href="https://wa.me/923266352824?text=Booking%3A%20Welding%20(300%20PKR%20Visit%20Fee)" data-wa-service="Welding (ویلڈنگ کا کام)" target="_blank" rel="noopener">واٹس ایپ بک کریں</a>
+      </div>
+    </section>
+
+    <div class="trust-banner">
+      <p>آپ کا اعتماد ہماری ذمہ داری</p>
+      <p>مناسب قیمت اور معیاری کام</p>
+    </div>
+
+    <footer class="footer-card">
+      <div class="footer-row">
+        <span class="footer-label">👤 Owner:</span>
+        <span class="footer-value">Hafiz Umair</span>
+      </div>
+
+      <div class="footer-row">
+        <span class="footer-label">📞 بکنگ (WhatsApp / Call):</span>
+        <div class="footer-links">
+          <span class="footer-value">0326-6352824</span>
+          <a href="tel:03266352824">کال</a>
+          <a href="https://wa.me/923266352824" data-wa-service="General Booking" target="_blank" rel="noopener">واٹس ایپ</a>
+        </div>
+      </div>
+
+      <div class="footer-row">
+        <span class="footer-label">⚠️ شکایات (Complaint):</span>
+        <div class="footer-links">
+          <span class="footer-value">0344-7018279</span>
+          <a href="tel:03447018279">کال</a>
+          <a href="https://wa.me/923447018279" id="complaintFooterBtn" target="_blank" rel="noopener">واٹس ایپ</a>
+        </div>
+      </div>
+
+      <div class="footer-row">
+        <span class="footer-label">📍 Location:</span>
+        <span class="footer-value">Mian Channu</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const areaInput = document.getElementById("areaInput");
+    const serviceLinks = document.querySelectorAll("[data-wa-service]");
+    const complaintLinks = [
+      document.getElementById("complaintMainBtn"),
+      document.getElementById("complaintFooterBtn")
+    ];
+
+    function refreshWhatsAppLinks() {
+      const area = areaInput.value.trim();
+      const areaPart = area ? ` | Area: ${area}` : "";
+
+      serviceLinks.forEach((link) => {
+        const serviceName = link.getAttribute("data-wa-service");
+        const message = `Assalam-o-Alaikum, mujhe Umair Home Services ki booking karni hai - ${serviceName} (Visit Fee: 300 PKR)${areaPart}`;
+        link.href = `https://wa.me/923266352824?text=${encodeURIComponent(message)}`;
+      });
+
+      complaintLinks.forEach((link) => {
+        if (!link) return;
+        const message = `Assalam-o-Alaikum, mujhe Umair Home Services ke liye complaint/feedback darj karwana hai${areaPart}`;
+        link.href = `https://wa.me/923447018279?text=${encodeURIComponent(message)}`;
+      });
+    }
+
+    areaInput.addEventListener("input", refreshWhatsAppLinks);
+  </script>
+</body>
+</html>
